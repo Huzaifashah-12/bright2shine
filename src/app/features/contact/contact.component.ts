@@ -2,6 +2,7 @@ import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import emailjs from '@emailjs/browser';
 import { COMPANY_DETAILS } from '../../data/site-data';
 import { ModalService } from '../../shared/services/modal.service';
 
@@ -302,6 +303,11 @@ export interface QuoteFormData {
                 </label>
               </div>
 
+              <!-- Error Message -->
+              <div *ngIf="errorMessage()" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium">
+                {{ errorMessage() }}
+              </div>
+
               <!-- Submit button -->
               <div class="pt-2">
                 <button 
@@ -437,6 +443,11 @@ export class ContactComponent {
 
   isSubmitting = false;
   submitted = signal<boolean>(false);
+  errorMessage = signal<string>('');
+
+  private readonly emailJsServiceId = 'service_ipryrmx';
+  private readonly emailJsTemplateId = 'template_pguyrki';
+  private readonly emailJsPublicKey = '00MvSTtIm3E3nCOU4';
 
   form: QuoteFormData = {
     serviceType: '',
@@ -476,18 +487,43 @@ export class ContactComponent {
     }
 
     this.isSubmitting = true;
+    this.errorMessage.set('');
 
-    // Simulate reliable dispatch to info@bright2shine.com (and contact@ for commercial)
-    setTimeout(() => {
-      this.isSubmitting = false;
-      this.submitted.set(true);
-      // Track conversion event if analytics available
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'form_submit', {
-          service_type: this.form.serviceType,
-          is_commercial: this.isCommercial()
-        });
-      }
-    }, 600);
+    const templateParams = {
+      service_type: this.form.serviceType,
+      full_name: this.form.fullName,
+      company_name: this.form.companyName || 'N/A',
+      phone: this.form.phone,
+      email: this.form.email,
+      postcode: this.form.postcode,
+      property_size: this.form.propertySize || 'Not specified',
+      frequency: this.form.frequency,
+      preferred_time: this.form.preferredTime || 'Flexible / Anytime',
+      message: this.form.message || 'No additional message',
+      to_email: this.isCommercial() ? this.company.emailCommercial : this.company.email
+    };
+
+    emailjs
+      .send(this.emailJsServiceId, this.emailJsTemplateId, templateParams, {
+        publicKey: this.emailJsPublicKey
+      })
+      .then(() => {
+        this.isSubmitting = false;
+        this.submitted.set(true);
+        // Track conversion event if analytics available
+        if (typeof window !== 'undefined' && (window as any).gtag) {
+          (window as any).gtag('event', 'form_submit', {
+            service_type: this.form.serviceType,
+            is_commercial: this.isCommercial()
+          });
+        }
+      })
+      .catch((error) => {
+        console.error('EmailJS error:', error);
+        this.isSubmitting = false;
+        this.errorMessage.set(
+          'Sorry, we could not send your request right now. Please try again or contact us via WhatsApp or email.'
+        );
+      });
   }
 }
