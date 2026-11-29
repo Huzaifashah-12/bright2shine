@@ -9,7 +9,6 @@ import {
 } from '../../data/site-data';
 import { Tilt3DDirective } from '../../shared/directives/tilt.directive';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
-import { MoppingSceneComponent } from '../../shared/components/mopping-scene.component';
 
 @Component({
   selector: 'app-home',
@@ -18,12 +17,26 @@ import { MoppingSceneComponent } from '../../shared/components/mopping-scene.com
     CommonModule,
     RouterLink,
     Tilt3DDirective,
-    RevealOnScrollDirective,
-    MoppingSceneComponent
+    RevealOnScrollDirective
   ],
   template: `
-    <!-- Fixed Full-Page 3D Mopping Animation Background -->
-    <app-mopping-scene class="fixed inset-0 w-full h-full z-0 pointer-events-none"></app-mopping-scene>
+    <!-- Fixed Full-Page Video Background -->
+    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+      <video
+        #heroVideo
+        src="cleaning-hero.mp4"
+        poster="images/bg2.jpg"
+        [muted]="true"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="auto"
+        class="w-full h-full object-cover"
+      >
+        <source src="cleaning-hero.mp4" type="video/mp4" />
+      </video>
+    </div>
 
     <!-- 1. HERO SECTION (3D background shows through) -->
     <section class="relative z-10 min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#1B2B3A]/45 text-white">

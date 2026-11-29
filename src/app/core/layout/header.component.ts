@@ -40,7 +40,7 @@ import { COMPANY_DETAILS } from '../../data/site-data';
 
     <!-- Main Navigation Bar -->
     <header 
-      class="sticky top-0 z-40 transition-all duration-300 w-full"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full"
       [ngClass]="{
         'bg-white/95 backdrop-blur-md shadow-md border-b border-[#F3EFEA] py-3': isScrolled(),
         'bg-[#FAFAF8]/95 backdrop-blur-sm py-4 border-b border-[#F3EFEA]': !isScrolled()
