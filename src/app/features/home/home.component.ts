@@ -9,6 +9,7 @@ import {
 } from '../../data/site-data';
 import { Tilt3DDirective } from '../../shared/directives/tilt.directive';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
+import { MoppingSceneComponent } from '../../shared/components/mopping-scene.component';
 
 @Component({
   selector: 'app-home',
@@ -17,38 +18,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     CommonModule,
     RouterLink,
     Tilt3DDirective,
-    RevealOnScrollDirective
+    RevealOnScrollDirective,
+    MoppingSceneComponent
   ],
   template: `
-    <!-- 1. HERO SECTION (Office cleaning video background, 2 buttons only: Section 07.1) -->
-    <section class="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#1B2B3A] text-white">
-      
-      <!-- Video Background Layer with Full Loop & Muted Audio -->
-      <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <video 
-          #heroVideo
-          src="cleaning-hero.mp4"
-          poster="images/bg2.jpg"
-          [muted]="true"
-          muted 
-          autoplay 
-          loop 
-          playsinline 
-          preload="auto"
-          class="hidden sm:block w-full h-full object-cover scale-100 opacity-80 filter brightness-95 contrast-105 transition-opacity duration-700">
-          <source src="cleaning-hero.mp4" type="video/mp4">
-        </video>
+    <!-- Fixed Full-Page 3D Mopping Animation Background -->
+    <app-mopping-scene class="fixed inset-0 w-full h-full z-0 pointer-events-none"></app-mopping-scene>
 
-        <!-- Mobile shows poster image only (Section 12) -->
-        <img 
-          src="images/bg2.jpg" 
-          alt="Bright2Shine commercial office cleaner" 
-          class="sm:hidden w-full h-full object-cover opacity-75"
-        />
-        
-        <!-- Clean Navy Overlay for text contrast -->
-        <div class="absolute inset-0 bg-gradient-to-t from-[#1B2B3A] via-[#1B2B3A]/60 to-[#1B2B3A]/70"></div>
-      </div>
+    <!-- 1. HERO SECTION (3D background shows through) -->
+    <section class="relative z-10 min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#1B2B3A]/45 text-white">
 
       <!-- Center Hero Content Container (Exact Text: Section 07.1) -->
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-20 sm:py-28 space-y-7">
@@ -102,15 +80,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 2. SECTORS WE CLEAN (6 image cards linking to /services#[anchor] - Section 07.2) -->
-    <section class="py-20 sm:py-24 bg-white relative">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-16 space-y-3" appRevealOnScroll>
           <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">SECTORS</span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
             Who we clean for
           </h2>
-          <p class="text-sm sm:text-base text-[#2B2F33]/70">
+          <p class="text-sm sm:text-base text-white/85">
             Professional premises, managed blocks, and public environments across East London and Essex.
           </p>
         </div>
@@ -157,15 +135,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 3. WHY CHOOSE US (6 icons in a grid - Section 07.3) -->
-    <section class="py-20 sm:py-24 bg-[#FAF8F5] border-y border-[#F3EFEA]">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 border-y border-white/10 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-16 space-y-3" appRevealOnScroll>
           <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">COMMERCIAL STANDARDS</span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
             Why choose Bright2Shine
           </h2>
-          <p class="text-sm sm:text-base text-[#2B2F33]/70">
+          <p class="text-sm sm:text-base text-white/85">
             Dedicated account management, consistent uniformed teams, and guaranteed quality.
           </p>
         </div>
@@ -244,15 +222,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 4. HOW IT WORKS (4 steps, link to /cleaning-process - Section 07.4) -->
-    <section class="py-20 sm:py-24 bg-white relative">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-16 space-y-3" appRevealOnScroll>
           <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">THE PROCESS</span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
             How it works
           </h2>
-          <p class="text-sm sm:text-base text-[#2B2F33]/70">
+          <p class="text-sm sm:text-base text-white/85">
             A seamless setup from initial inquiry to ongoing quality assurance.
           </p>
         </div>
@@ -314,16 +292,16 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 5. HOME CLEANING ROW (one row, 4 small cards -> /services#home-cleaning - Section 07.5) -->
-    <section class="py-20 sm:py-24 bg-[#FAF8F5] border-y border-[#F3EFEA]">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 border-y border-white/10 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" appRevealOnScroll>
           <div>
             <span class="text-xs uppercase font-bold tracking-widest text-[#3BA8B5]">DOMESTIC SERVICES</span>
-            <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight mt-1">
+            <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight mt-1">
               Home cleaning too
             </h2>
-            <p class="text-sm text-[#2B2F33]/70">
+            <p class="text-sm text-white/85">
               Regular cleaning · Deep cleaning · End of tenancy · Carpets &amp; upholstery
             </p>
           </div>
@@ -362,15 +340,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 6. PRICING PREVIEW (3 cards + [See all prices] -> /services#pricing - Section 07.6) -->
-    <section class="py-20 sm:py-24 bg-white">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-14 space-y-3" appRevealOnScroll>
           <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">TRANSPARENT PRICING</span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
             Clear prices with all equipment included
           </h2>
-          <p class="text-sm sm:text-base text-[#2B2F33]/70">
+          <p class="text-sm sm:text-base text-white/85">
             No VAT charged, no hidden extras. Straightforward rates for commercial premises and homes.
           </p>
         </div>
@@ -457,17 +435,17 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 6b. ABOUT US (Anchor #about, exact text from Section 11 & 28 - Section 07.6b) -->
-    <section id="about" class="py-20 sm:py-24 bg-[#FAF8F5] border-t border-[#F3EFEA]">
+    <section id="about" class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 border-t border-white/10 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <div class="lg:col-span-7 space-y-6" appRevealOnScroll>
             <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">ABOUT US</span>
-            <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+            <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
               About Bright2Shine
             </h2>
             
-            <p class="text-base sm:text-lg text-[#2B2F33]/85 leading-relaxed">
+            <p class="text-base sm:text-lg text-white/90 leading-relaxed">
               Bright2Shine Ltd is a cleaning company based in East London, providing commercial and domestic cleaning across East London and Essex. We work with offices, managing agents, hostels and homeowners who want reliable cleaners, clear prices and one point of contact. Our teams are vetted, trained and fully insured, and every site has a written cleaning plan.
             </p>
 
@@ -502,13 +480,13 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 7. AREAS WE COVER (Region image + list, no address - Section 07.7) -->
-    <section class="py-20 sm:py-24 bg-white border-t border-[#F3EFEA]">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 border-t border-white/10 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           <div class="lg:col-span-6 space-y-6" appRevealOnScroll>
             <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">COVERAGE</span>
-            <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+            <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
               Areas we cover
             </h2>
             <p class="text-sm sm:text-base text-[#2B2F33]/80 leading-relaxed font-medium">
@@ -538,15 +516,15 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 8. FAQ ACCORDION (6 questions from Section 08.3 - Section 07.8) -->
-    <section class="py-20 sm:py-24 bg-[#FAF8F5] border-t border-[#F3EFEA]">
+    <section class="py-14 sm:py-20 lg:py-24 bg-[#1B2B3A]/45 border-t border-white/10 relative z-10">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-2xl mx-auto mb-14 space-y-3" appRevealOnScroll>
           <span class="text-xs uppercase font-bold tracking-widest text-[#B5441A]">FAQ</span>
-          <h2 class="text-3xl sm:text-4xl font-heading font-black text-[#1B2B3A] tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p class="text-sm text-[#2B2F33]/70">
+          <p class="text-sm text-white/85">
             Common questions regarding commercial site surveys, access hours, and billing.
           </p>
         </div>
@@ -574,7 +552,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     </section>
 
     <!-- 9. FINAL CALL TO ACTION (Exact text: Section 07.9) -->
-    <section class="py-20 sm:py-28 bg-[#1B2B3A] text-white text-center relative overflow-hidden">
+    <section class="py-16 sm:py-24 lg:py-28 bg-[#1B2B3A]/45 text-white text-center relative z-10 overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-r from-[#1B2B3A] via-[#1B2B3A]/90 to-[#1B2B3A]/80"></div>
       
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">

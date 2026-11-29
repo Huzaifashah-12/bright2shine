@@ -188,12 +188,6 @@ import { COMPANY_DETAILS } from '../../data/site-data';
 
         <!-- Mobile Menu Hamburger Button -->
         <div class="flex items-center gap-2 lg:hidden">
-          <a 
-            routerLink="/contact"
-            fragment="quote"
-            class="text-xs bg-[#B5441A] text-white font-bold px-3 py-2 rounded-xl shadow-sm">
-            <span>Free Quote</span>
-          </a>
           <button 
             type="button"
             (click)="toggleMobileMenu()" 
